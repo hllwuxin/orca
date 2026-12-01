@@ -6,6 +6,16 @@
   `feature/p1b-app-isolation` → `agentnexus`（合并提交 `fa6d48e05cd`），
   原始提交 `0a28544c188`、`234f42b4a36` 完整保留；`main` 未动。
 
+## P1-C（本轮，`feature/p1c-runtime-stability`，零 Runtime 代码改动）
+
+- D-P1C-01：无可复现/可证实的缺陷不改 Runtime——8 项历史异常全部已有防护或属按设计。
+- D-P1C-02：CLI `isProcessRunning` 的 legacy `kill(pid,0)` 不动：误判方向是报
+  `runtime_unavailable` 而非静默 Ready，且 daemon 侧已有强身份校验；改它超出最小修复。
+- D-P1C-03：Daemon 窗口关闭后滞留是温重连设计（disconnect 非 kill），按 profile 归属判定，
+  禁止仅凭进程名清理（任务 §四 C + §八 9）。
+- D-P1C-04：受控测试必须双 env 对齐（dev 启动只认 `ORCA_DEV_USER_DATA_PATH`），
+  测试 profile 一律放仓库外、事后删除；用户实例只读观察。
+
 ## P1-B（本轮，`feature/p1b-app-isolation`）
 
 - D-P1B-01：身份走 env 门控覆盖，不做全局字符串替换；内部协议名/`orca` CLI/DB 字段/资源路径

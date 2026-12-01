@@ -23,6 +23,14 @@
 - 报告：`docs/P1A-PERMISSION-AUDIT.md`、`docs/P1A-TEST-RESULT.md`。
 - 不做：品牌修改、Runtime 重构、EXE 打包、上游合并。
 
+## P1-C（`feature/p1c-runtime-stability`，调查完成待验收，未合入 `agentnexus`）
+
+- 结论：10 步生命周期 + 8 项历史异常全部已有防护或属按设计行为，**零 Runtime 代码改动**。
+- 受控验证：隔离 profile 三段式（Ready → 强杀 → stale_bootstrap → 重启 Ready+历史保留），
+  方法论教训（dev userData 只认 `ORCA_DEV_USER_DATA_PATH`）已文档化。
+- 遗留：CLI `isProcessRunning` 仅 `kill(pid,0)`（可诊断、不静默，不改，见 D-P1C-02）。
+- 报告：`docs/P1C-*.md`（4 份）。
+
 ## P1-B（已合并至 `agentnexus`，合并提交 `fa6d48e05cd`）
 
 - 身份：env 门控产品基座（`ORCA_DEV_APP_NAME` / `ORCA_DEV_APP_USER_MODEL_ID_BASE`），

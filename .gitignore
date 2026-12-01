@@ -118,6 +118,10 @@ docs/**
 !docs/P1B-DATA-ISOLATION.md
 !docs/P1B-WINDOWS-TEST.md
 !docs/P1B-UPSTREAM-IMPACT.md
+!docs/P1C-RUNTIME-LIFECYCLE.md
+!docs/P1C-ROOT-CAUSE.md
+!docs/P1C-RECOVERY-TEST.md
+!docs/P1C-UPSTREAM-IMPACT.md
 
 .stably/*
 !.stably/docs/

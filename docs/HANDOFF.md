@@ -1,7 +1,9 @@
-# HANDOFF — P1-B 交接（已合并，待下一阶段任务）
+# HANDOFF — P1-C 交接（`feature/p1c-runtime-stability`，待验收未合入 `agentnexus`）
 
 `feature/p1b-app-isolation`（`0a28544c188`、`234f42b4a36`）已于 `fa6d48e05cd`
 合入 `agentnexus` 并推送；功能分支保留未删；人工验收（窗口名/双开并行）PASS。
+P1-C 本轮：纯调查零 Runtime 改动 + 受控三段式验证 + 4 份 P1C 文档 + 状态更新；
+用户现存实例与正式数据全程未动。
 
 P1-A 已合并（`d357e355eb6`）；`feature/p1a-agent-permissions` 保留。
 本轮改动：身份 env 门控（`dev-instance-identity.ts` + 1 行调用收拢）
