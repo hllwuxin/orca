@@ -44,21 +44,38 @@ AgentNexus 差异全部收敛在三处（详见 `docs/P1D-IDENTITY-ISOLATION.md`
    （与官方 `build:win` 同等要求，非 AgentNexus 新增；已按仓库文档补装）。
 2. 打包前 `beforeBuild` 原生 `--force` 重建因用户进程锁文件失败
    （`EPERM unlink .../orca_windows_registry.node`，持有者为用户现存的两个
-   daemon 进程 22228/32132，按设计滞留；证据见 `.p1b-orphan-evidence.log` 式核查）。
+   daemon 进程 22228/32132，按设计滞留）。
    未终止任何用户进程；改用仓库官方逃生通道 `ORCA_REUSE_PREPARED_NATIVE_RUNTIME=1`
-   重试（同机同架构 + 本轮 `ensure:electron-runtime` 已验证运行时新鲜）。
-   该 env 仅用于本次重试，不写入构建脚本默认值（保持严格构建优先）。
+   并已 bake 进构建脚本 `build-windows-agentnexus.mjs`（含注释说明理由；
+   上游 `build:win` 保持默认严格行为）。
 3. 后台 shell 下 `pnpm run build:win-agentnexus` 报"脚本不存在"而前台正常：
    harness 后台环境 quirks；改用绝对路径 `node config/scripts/...` 执行，
    `package.json` 入口保留（前台可用）。
 
 ## 四、产物验证（已完成，以上结论来自实测）
 
-- [x] EXE 存在且大小非零（249,056,162 字节）
+- [x] EXE 存在且大小非零（最终构建 249,144,954 字节）
 - [x] 内层为 x64（`dist/win-unpacked/AgentNexus.exe`，`Machine=0x8664`；
       外层为便携 stub，属正常形态）
 - [x] 文件版本信息产品名为 AgentNexus，版本 0.1.0
-- [x] SHA-256 已记录（见验证日志 `.p1d-verify.log`）
+- [x] SHA-256 已记录（最终构建 `2184F82A...B1259338D16`，见验证日志）
 - [x] 打包产物含产品常量（`app.asar` 内含 `com.agentnexus.app` 分支）
 - [ ] 双击以普通用户权限启动——待用户人工验收（程序化启动已验证 Ready，
       见 `docs/P1D-WINDOWS-ACCEPTANCE.md`）
+
+## 五、启动性能实测（A=便携版，B=解包版直启，同机隔离 profile，各 3 次）
+
+| 指标              | A 便携版                                    | B 解包直启             |
+| ----------------- | ------------------------------------------- | ---------------------- |
+| 窗口出现          | 未测得（stub 进程无窗口句柄，见方法说明）   | 2.1s / 1.3s / 1.3s     |
+| runtime.json 落盘 | run1 35.1s；run2/3 读到旧文件（伪影，见下） | run1 2.2s；run2/3 同左 |
+| CLI status Ready  | 39.9s / 39.6s / 37.9s                       | 7.1s / 4.3s / 4.8s     |
+
+结论：**便携 stub 解包是主导瓶颈**。相同 payload 下解包直启约 5s 可用，
+便携版稳定在约 38-40s（每次启动全量解压 237MB + 安全软件扫描，无缓存收益；
+run2/3 无加速即证）。run2/3 的 runtime.json 时间为读到旧文件所致
+（新进程覆盖前采样），属测量伪影，不影响 Ready 结论（CLI 查的是 live 状态）。
+更快形态：发布 `win-unpacked` 解包版压缩包（用户解压一次，
+之后每次 5s 级启动；见 `docs/P1D-WINDOWS-ACCEPTANCE.md` 备选方案）。
+测量脚本为仓库外临时脚本（未入库），方法：前台启动 → 轮询窗口句柄 /
+runtime.json / CLI status，每种 3 次。
