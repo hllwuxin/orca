@@ -29,7 +29,7 @@
 
 ## 3. 源码 Commit / 分支 / 修改文件
 
-- Commit（P0 文档提交，待推送后填写 SHA）：
+- Commit（P0 文档提交）：`81708b76182`（`P0: source baseline 3e95bd920f, windows build+isolation verified, upstream sync docs`），基线 `3e95bd920f`，已 `git push origin agentnexus`
 - 分支：`agentnexus`（源自 `3e95bd920f`）；`main` 零修改
 - 修改文件：
   - `.gitignore`（追加 `.local-data/`, `.workspaces/`, `out/dev-instance.json`）
