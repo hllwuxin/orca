@@ -23,20 +23,19 @@
 - 报告：`docs/P1A-PERMISSION-AUDIT.md`、`docs/P1A-TEST-RESULT.md`。
 - 不做：品牌修改、Runtime 重构、EXE 打包、上游合并。
 
-## P1-D（`feature/p1d-windows-app`，构建完成待验收，未合并）
+## P1-D（已合并至 `agentnexus`，合并提交 `1c39060251b`；技术测试 PASS，人工验收 PASS）
 
-- 身份：构建期产品常量 `ORCA_PRODUCT_IDENTITY`（electron-vite define + d.ts，
-  4 工程 typecheck 通过）；dev 分支 P1-B env 覆盖不受影响。
-- 打包配置 `config/electron-builder.agentnexus.cjs`（继承基座全量，只覆盖身份/
-  协议/publish/extraMetadata name+version/icon/便携 target）；全链路构建脚本
-  `build:win-agentnexus`（`--no-ff` 式全量构建 exit 0，产物见下）。
-- 三处运行时门控：窗口标题（P1-B 已有）、`orca://` 注册跳过、更新源跳过
-  （抽取为 `updater-release-feed.ts` 独立模块）。
-- 产物：`dist/AgentNexus-0.1.0-portable.exe`（237MB，内层 x64，
-  ProductName/AgentNexus、版本 0.1.0、SHA 已记录）；`win-unpacked` 诊断版保留。
-- 隔离验证：全新 profile 下 Ready/graph ready/`%APPDATA%\agentnexus` 独立落盘/
-  独立 daemon pipe/`%APPDATA%\orca` 零改动/orca:// 未抢占/干净退出。
-- 门禁：`check:changed` 55/55；报告 `docs/P1D-*.md`（4 份）。
+- 身份：构建期产品常量 `ORCA_PRODUCT_IDENTITY`（electron-vite main+renderer+web 注入）；
+  打包分支跟随产品基座；`orca://` 不抢注、更新源不指向 Orca。
+- 品牌：`app-product-brand.ts` 白名单（53 key）token 级替换，接入既有
+  `translate()`/`translateMain()`；硬编码处用 `productDisplayName()`；Orca 构建透传。
+- 打包：独立 builder 配置 + 全链路脚本；`dist/win-unpacked/AgentNexus.exe`
+  （推荐，Ready 均值约 5.4s）与 `dist/AgentNexus-0.1.0-portable.exe`（备用，约 39.1s）。
+- CLI 启动器：`[AgentNexus.exe, Orca.exe]` 顺序探测，仅限自身应用目录。
+- 回归：合并后 17 文件 94 项通过；`check:changed` 55/55。
+- 报告：`docs/P1D-*.md`（5 份）。
+- 遗留：独立安装器、正式品牌图标、更新系统、R5 CLI PID 局限、上游同步、
+  Antigravity CLI 真实可用性核验。
 
 ## P1-C（已合并至 `agentnexus`，合并提交 `5c4ad4e1988`）
 

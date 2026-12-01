@@ -1,5 +1,15 @@
 # DECISIONS — AgentNexus 决策记录
 
+## P1-D 合并记录
+
+- M-P1D-01：技术测试 PASS、人工验收 PASS（产品名/启动与重开/双开共存）后，
+  以 `--no-ff` 普通合并 `feature/p1d-windows-app` → `agentnexus`
+  （合并提交 `1c39060251b`），原始提交 `bacb8c48406`、`9a734e9f210`、
+  `94d5dd03ff1` 完整保留；`main` 未动。
+- M-P1D-02：合并不重新打包；人工验收过的 EXE 原样保留：
+  `dist/win-unpacked/AgentNexus.exe`（推荐，Ready 均值约 5.4s）、
+  `dist/AgentNexus-0.1.0-portable.exe`（备用，约 39.1s）。
+
 ## P1-D（本轮，`feature/p1d-windows-app`，未合并）
 
 - D-P1D-01：未用 dev env 做正式身份；正式身份只认构建期常量 + 打包配置，

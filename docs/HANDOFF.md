@@ -1,8 +1,13 @@
-# HANDOFF — P1-D 交接（`feature/p1d-windows-app`，构建验证中，未合并）
+# HANDOFF — P1-D 交接（已合并，待下一阶段任务）
 
-P1-C 已合并（`5c4ad4e1988`）；功能分支保留。
-本轮：构建期产品身份＋独立打包配置＋三处运行时门控＋占位图标＋身份测试；
-4 份 P1D 文档（构建结果待定稿）＋状态更新。用户现存实例与正式数据全程未动。
+`feature/p1d-windows-app`（`bacb8c48406`、`9a734e9f210`、`94d5dd03ff1`）
+已于 `1c39060251b` 合入 `agentnexus` 并推送；功能分支保留未删。
+技术测试 PASS；人工验收 PASS（产品名/启动与重开/双开共存）。
+合并不重新打包：`dist/win-unpacked/AgentNexus.exe`（推荐，约 5.4s）与
+`dist/AgentNexus-0.1.0-portable.exe`（备用，约 39.1s）保持人工验收原样。
+
+后续事项：独立安装器、正式品牌图标、更新系统、R5 CLI PID 身份校验局限、
+Orca 上游同步、Antigravity CLI 真实可用性核验。
 
 `feature/p1b-app-isolation`（`0a28544c188`、`234f42b4a36`）已于 `fa6d48e05cd`
 合入 `agentnexus` 并推送；功能分支保留未删；人工验收（窗口名/双开并行）PASS。
