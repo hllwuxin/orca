@@ -10,4 +10,8 @@ declare const ORCA_DIAGNOSTICS_TOKEN_URL: string | null
 // Full commit the build was made from (`git rev-parse HEAD`); official skill installs pin to it.
 declare const ORCA_BUILD_COMMIT: string
 
+// Packaged product selected at build time (`ORCA_PRODUCT_IDENTITY=agentnexus`
+// for AgentNexus builds); unset means Orca.
+declare const ORCA_PRODUCT_IDENTITY: 'orca' | 'agentnexus'
+
 // ORCA_LAYOUT_OWNER is declared and read in one place: src/shared/workspace-layout/layout-owner-switch.ts.

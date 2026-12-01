@@ -1,5 +1,20 @@
 # DECISIONS — AgentNexus 决策记录
 
+## P1-D（本轮，`feature/p1d-windows-app`，未合并）
+
+- D-P1D-01：未用 dev env 做正式身份；正式身份只认构建期常量 + 打包配置，
+  dev 构建行为与 P1-B 验证一致。
+- D-P1D-02：`orca://` 不抢注、更新源不指向 Orca（AgentNexus 构建内显式跳过）；
+  独立协议与更新通道列为后续事项。
+- D-P1D-03：随包 CLI 启动器缺 exe 名回退（硬编码找 `Orca.exe`），本轮不重建 Rust；
+  应用内 CLI（pinned env）不受影响；文档化为已知缺口。
+- D-P1D-04：daemon-host 镜像根 `%LOCALAPPDATA%\Orca\daemon-host-profiles` 为共享根，
+  但按 userData 哈希分子目录且 pruning 限定自有树，无碰撞；产品级重命名列为后续。
+- D-P1D-05：AgentNexus 便携构建默认启用 `ORCA_REUSE_PREPARED_NATIVE_RUNTIME`
+  （官方逃生通道）：构建脚本先跑 `ensure:electron-runtime` 校验/重建运行时，
+  打包阶段复用即可；开发机常驻自身 daemon 时 `--force` unlink 必 EPERM，
+  该通道正是为此设计。上游 `build:win` 保持默认不变。
+
 ## P1-B 合并记录
 
 - M-P1B-01：人工验收（窗口名 + 双开并行 PASS）后，以 `--no-ff` 普通合并

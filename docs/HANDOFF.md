@@ -1,7 +1,8 @@
-# HANDOFF — P1-C 交接（已合并，待下一阶段任务）
+# HANDOFF — P1-D 交接（`feature/p1d-windows-app`，构建验证中，未合并）
 
-`feature/p1c-runtime-stability`（`66f02dcc621`）已于 `5c4ad4e1988`
-合入 `agentnexus` 并推送；功能分支保留未删；人工验收（启动/关闭/重开）PASS。
+P1-C 已合并（`5c4ad4e1988`）；功能分支保留。
+本轮：构建期产品身份＋独立打包配置＋三处运行时门控＋占位图标＋身份测试；
+4 份 P1D 文档（构建结果待定稿）＋状态更新。用户现存实例与正式数据全程未动。
 
 `feature/p1b-app-isolation`（`0a28544c188`、`234f42b4a36`）已于 `fa6d48e05cd`
 合入 `agentnexus` 并推送；功能分支保留未删；人工验收（窗口名/双开并行）PASS。

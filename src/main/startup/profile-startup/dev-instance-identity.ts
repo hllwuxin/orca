@@ -1,9 +1,23 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import type { AppIdentity } from '../../../shared/app-lifecycle/identity/app-identity'
+import { buildProductIdentity } from '../../../shared/app-lifecycle/identity/app-product-identity'
 
-const BASE_APP_NAME = 'Orca'
-const BASE_APP_USER_MODEL_ID = 'com.stablyai.orca'
+const ORCA_APP_NAME = 'Orca'
+const ORCA_APP_USER_MODEL_ID = 'com.stablyai.orca'
+const AGENTNEXUS_APP_NAME = 'AgentNexus'
+const AGENTNEXUS_APP_USER_MODEL_ID = 'com.agentnexus.app'
+
+/** Build-time product base; Orca defaults keep stock behavior everywhere. */
+function productBaseName(): string {
+  return buildProductIdentity() === 'agentnexus' ? AGENTNEXUS_APP_NAME : ORCA_APP_NAME
+}
+
+function productBaseModelId(): string {
+  return buildProductIdentity() === 'agentnexus'
+    ? AGENTNEXUS_APP_USER_MODEL_ID
+    : ORCA_APP_USER_MODEL_ID
+}
 const MAX_LABEL_LENGTH = 80
 
 export type DevInstanceIdentity = AppIdentity & {
@@ -55,13 +69,13 @@ function createDevAppUserModelId(identityKey: string | null, base: string): stri
 /** Env-gated product base; unset keeps Orca defaults so stock dev behavior never changes. */
 function devProductBaseName(env: NodeJS.ProcessEnv): { name: string; custom: boolean } {
   const name = cleanEnvValue(env.ORCA_DEV_APP_NAME)
-  return name ? { name, custom: true } : { name: BASE_APP_NAME, custom: false }
+  return name ? { name, custom: true } : { name: productBaseName(), custom: false }
 }
 
 function devProductBaseModelId(env: NodeJS.ProcessEnv): { base: string; custom: boolean } {
   const raw = env.ORCA_DEV_APP_USER_MODEL_ID_BASE?.replace(/\s+/g, '')
   const base = raw ? raw.slice(0, MAX_LABEL_LENGTH) : null
-  return base ? { base, custom: true } : { base: BASE_APP_USER_MODEL_ID, custom: false }
+  return base ? { base, custom: true } : { base: productBaseModelId(), custom: false }
 }
 
 /** Windows taskbar id: packaged and custom-base dev use the identity; stock dev keeps execPath. */
@@ -86,15 +100,15 @@ export function getDevInstanceIdentity(
 ): DevInstanceIdentity {
   if (!isDev) {
     return {
-      name: BASE_APP_NAME,
-      appName: BASE_APP_NAME,
+      name: productBaseName(),
+      appName: productBaseName(),
       isDev: false,
       devLabel: null,
       devBranch: null,
       devWorktreeName: null,
       devRepoRoot: null,
       dockBadgeLabel: null,
-      appUserModelId: BASE_APP_USER_MODEL_ID,
+      appUserModelId: productBaseModelId(),
       usesCustomProductBase: false
     }
   }
