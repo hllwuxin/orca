@@ -2,6 +2,8 @@
 
 > P1-A 任务要求建档；`PROJECT_OVERVIEW.md` / `ARCHITECTURE.md` 尚不存在（P0 未建），
 > 本文件先行记录可验证的状态，后续轮次再补全。
+>
+> 注：DECISIONS.md 曾出现 M-P1A-01 重复条目（P1-A 合并时编辑失误），P1-B 已清理。
 
 ## P0（已完成，`agentnexus@319bbfa`，已推送）
 
@@ -20,3 +22,13 @@
   只读核查零改动，用户人工确认旧项目正常后合并。
 - 报告：`docs/P1A-PERMISSION-AUDIT.md`、`docs/P1A-TEST-RESULT.md`。
 - 不做：品牌修改、Runtime 重构、EXE 打包、上游合并。
+
+## P1-B（`feature/p1b-app-isolation`，待验收未合入 `agentnexus`）
+
+- 身份：env 门控产品基座（`ORCA_DEV_APP_NAME` / `ORCA_DEV_APP_USER_MODEL_ID_BASE`），
+  未设时与官方 Orca 行为一致；win32 调用点收拢 1 行；新增身份测试 5 项。
+- 数据：userData 根隔离（显式 `--user-data-dir`），daemon pipe/runtime 状态随根独立；
+  新 profile 实测 35s+ 存活、`%APPDATA%\orca` 零写入、干净退出。
+- 工作区：原生 `workspaceDir` 复用，零代码改动；`worktree-logic` 10/10。
+- 门禁：`check:changed` 32/32；报告 `docs/P1B-*.md`（4 份）。
+- 不做：Coordinator/调度重构、付费 API、主界面重设计、全面品牌视觉、EXE 打包、Runtime 重构、上游合并。

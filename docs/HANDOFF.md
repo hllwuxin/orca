@@ -1,23 +1,26 @@
-# HANDOFF — P1-A 交接（已合并，P1-B 待立项）
+# HANDOFF — P1-B 交接（`feature/p1b-app-isolation`，待验收未合入 `agentnexus`）
 
-分支：`feature/p1a-agent-permissions`（`9c6d0a20be6`）已于 `d357e355eb6`
-合入 `agentnexus` 并推送；功能分支保留未删。
-改动：`src/shared/settings/default-global-settings.ts`（2 行种子 full-access→ask）
+P1-A 已合并（`d357e355eb6`）；`feature/p1a-agent-permissions` 保留。
+本轮改动：身份 env 门控（`dev-instance-identity.ts` + 1 行调用收拢）
 
-- 新增 `src/shared/agent-launch/permissions/fresh-install-permission-defaults.test.ts`（8 项）
-- 本目录 5 份文档 + `.gitignore` 白名单。
+- 身份测试 5 项 + 4 份 P1B 文档 + 状态文档更新。
 
-## Windows 启动命令（隔离环境，沿用 P0）
+* 新增 `src/shared/agent-launch/permissions/fresh-install-permission-defaults.test.ts`（8 项）
+* 本目录 5 份文档 + `.gitignore` 白名单。
+
+## Windows 启动命令（AgentNexus 独立身份 + 隔离数据）
 
 ```powershell
 cd F:\AI_workspace\AgentNexus
-git checkout feature/p1a-agent-permissions
+git checkout feature/p1b-app-isolation
+$env:ORCA_DEV_APP_NAME='AgentNexus'
+$env:ORCA_DEV_APP_USER_MODEL_ID_BASE='com.agentnexus.app'
 $env:ORCA_DEV_USER_DATA_PATH='F:\AI_workspace\AgentNexus\.local-data'
 & 'F:\AI_workspace\AgentNexus\node_modules\.bin\electron.cmd' 'out/main/index.js' '--user-data-dir=F:\AI_workspace\AgentNexus\.local-data'
 ```
 
-注意：`out/` 为 P0 构建产物；切分支后若 `pnpm dev` 会自动重建，无需手动构建。
-不要同时运行已安装 Orca。
+注意：`out/` 须包含本轮构建（已用 `pnpm run build:electron-vite` 重建）；
+标题栏应显示 `AgentNexus: ...`。不要同时运行已安装 Orca。
 
 ## 用户人工测试（7 步，最小方案）
 

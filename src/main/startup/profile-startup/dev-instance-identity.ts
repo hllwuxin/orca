@@ -10,6 +10,8 @@ export type DevInstanceIdentity = AppIdentity & {
   appUserModelId: string
   // Keep the macOS safeStorage Keychain name stable across dev branches and distinct from production.
   appName: string
+  // True when the product base came from env overrides rather than Orca defaults.
+  usesCustomProductBase: boolean
 }
 
 /** Electron fixes the Keychain service before ready. Rename dev only; packaged forks must retain their CFBundleName-derived encryption keys. */
@@ -42,12 +44,40 @@ function formatLabel(branch: string | null, worktreeName: string | null): string
   return branch ?? worktreeName
 }
 
-function createDevAppUserModelId(identityKey: string | null): string {
+function createDevAppUserModelId(identityKey: string | null, base: string): string {
   if (!identityKey) {
-    return BASE_APP_USER_MODEL_ID
+    return base
   }
   const hash = createHash('sha1').update(identityKey).digest('hex').slice(0, 10)
-  return `${BASE_APP_USER_MODEL_ID}.dev.${hash}`
+  return `${base}.dev.${hash}`
+}
+
+/** Env-gated product base; unset keeps Orca defaults so stock dev behavior never changes. */
+function devProductBaseName(env: NodeJS.ProcessEnv): { name: string; custom: boolean } {
+  const name = cleanEnvValue(env.ORCA_DEV_APP_NAME)
+  return name ? { name, custom: true } : { name: BASE_APP_NAME, custom: false }
+}
+
+function devProductBaseModelId(env: NodeJS.ProcessEnv): { base: string; custom: boolean } {
+  const raw = env.ORCA_DEV_APP_USER_MODEL_ID_BASE?.replace(/\s+/g, '')
+  const base = raw ? raw.slice(0, MAX_LABEL_LENGTH) : null
+  return base ? { base, custom: true } : { base: BASE_APP_USER_MODEL_ID, custom: false }
+}
+
+/** Windows taskbar id: packaged and custom-base dev use the identity; stock dev keeps execPath. */
+export function applyWindowsAppUserModelId(
+  app: { isPackaged: boolean; setAppUserModelId(id: string): void },
+  identity: Pick<DevInstanceIdentity, 'isDev' | 'appUserModelId' | 'usesCustomProductBase'>,
+  platform: NodeJS.Platform = process.platform
+): void {
+  if (platform !== 'win32') {
+    return
+  }
+  if (identity.isDev && !identity.usesCustomProductBase && !app.isPackaged) {
+    app.setAppUserModelId(process.execPath)
+    return
+  }
+  app.setAppUserModelId(identity.appUserModelId)
 }
 
 export function getDevInstanceIdentity(
@@ -64,10 +94,14 @@ export function getDevInstanceIdentity(
       devWorktreeName: null,
       devRepoRoot: null,
       dockBadgeLabel: null,
-      appUserModelId: BASE_APP_USER_MODEL_ID
+      appUserModelId: BASE_APP_USER_MODEL_ID,
+      usesCustomProductBase: false
     }
   }
 
+  const baseName = devProductBaseName(env)
+  const baseModelId = devProductBaseModelId(env)
+  const usesCustomProductBase = baseName.custom || baseModelId.custom
   const repoRoot = cleanEnvValue(env.ORCA_DEV_REPO_ROOT)
   const branch = cleanEnvValue(env.ORCA_DEV_BRANCH)
   const worktreeName =
@@ -75,18 +109,19 @@ export function getDevInstanceIdentity(
     cleanEnvValue(path.basename(repoRoot ?? process.cwd()))
   const devLabel = cleanEnvValue(env.ORCA_DEV_INSTANCE_LABEL) ?? formatLabel(branch, worktreeName)
   const dockTitle =
-    cleanEnvValue(env.ORCA_DEV_DOCK_TITLE) ?? `${BASE_APP_NAME}: ${branch ?? devLabel ?? 'dev'}`
+    cleanEnvValue(env.ORCA_DEV_DOCK_TITLE) ?? `${baseName.name}: ${branch ?? devLabel ?? 'dev'}`
 
   return {
     name: dockTitle,
     // Share one dev Keychain key; branch identity remains in the display name.
-    appName: `${BASE_APP_NAME} Dev`,
+    appName: `${baseName.name} Dev`,
     isDev: true,
     devLabel,
     devBranch: branch,
     devWorktreeName: worktreeName,
     devRepoRoot: repoRoot,
     dockBadgeLabel: null,
-    appUserModelId: createDevAppUserModelId(repoRoot ?? devLabel)
+    appUserModelId: createDevAppUserModelId(repoRoot ?? devLabel, baseModelId.base),
+    usesCustomProductBase
   }
 }

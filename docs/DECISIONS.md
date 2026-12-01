@@ -1,12 +1,19 @@
 # DECISIONS — AgentNexus 决策记录
 
-## P1-A 合并记录
+## P1-B（本轮，`feature/p1b-app-isolation`）
 
-- M-P1A-01：旧 profile 人工验收通过后，以 `--no-ff` 普通合并
+- D-P1B-01：身份走 env 门控覆盖，不做全局字符串替换；内部协议名/`orca` CLI/DB 字段/资源路径
+  全部保留以保上游兼容（任务 §四）。
+- D-P1B-02：工作区根目录原生可用，不重复开发；只配不写码。
+- D-P1B-03：原 `.local-data` 只读核查、不迁移；新 profile 独立验证，用户现存实例全程不碰。
+- D-P1B-04：打包身份（`appId`）本轮不动，留待打包轮次，避免与 `sync/*` 反向冲突。
+
+## P1-A 合并记录
 
 - M-P1A-01：旧 profile 人工验收通过后，以 `--no-ff` 普通合并
   `feature/p1a-agent-permissions` → `agentnexus`（合并提交 `d357e355eb6`），
   原始提交 `9c6d0a20be6` 完整保留；`main` 未动。
+  （清理：原文此处曾有重复条目，P1-B 已合并为一条。）
 
 ## P0
 
