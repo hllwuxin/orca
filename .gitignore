@@ -108,6 +108,7 @@ docs/**
 !docs/agents-md-refs/**
 !docs/agent-skill-sharing-implementation-checklist.md
 !docs/mobile-terminal-shortcut-bar.md
+!docs/UPSTREAM_SYNC.md
 
 .stably/*
 !.stably/docs/
@@ -163,3 +164,8 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# AgentNexus isolated dev data (P0): never commit databases, credentials, test workspaces.
+.local-data/
+.workspaces/
+out/dev-instance.json
