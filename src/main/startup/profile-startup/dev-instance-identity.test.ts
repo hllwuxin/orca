@@ -14,6 +14,26 @@ describe('AgentNexus dev product identity', () => {
     expect(identity.usesCustomProductBase).toBe(false)
   })
 
+  it('uses the AgentNexus packaged identity for agentnexus builds', () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test-only temporary injection of the build flag on globalThis, restored in finally.
+    const holder = globalThis as { ORCA_PRODUCT_IDENTITY?: unknown }
+    const previous = holder.ORCA_PRODUCT_IDENTITY
+    holder.ORCA_PRODUCT_IDENTITY = 'agentnexus'
+    try {
+      const identity = getDevInstanceIdentity(false, {})
+      expect(identity.name).toBe('AgentNexus')
+      expect(identity.appName).toBe('AgentNexus')
+      expect(identity.appUserModelId).toBe('com.agentnexus.app')
+      expect(identity.usesCustomProductBase).toBe(false)
+    } finally {
+      if (previous === undefined) {
+        delete holder.ORCA_PRODUCT_IDENTITY
+      } else {
+        holder.ORCA_PRODUCT_IDENTITY = previous
+      }
+    }
+  })
+
   it('keeps stock Orca dev identity when no overrides are set', () => {
     const identity = getDevInstanceIdentity(true, repoEnv('F:/ws/orca'))
     expect(identity.appName).toBe('Orca Dev')

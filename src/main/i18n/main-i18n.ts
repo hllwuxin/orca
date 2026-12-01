@@ -8,6 +8,7 @@ import {
   type SupportedUiLocale
 } from '../../shared/i18n/ui-locale'
 import { UI_LANGUAGE_SYSTEM, type UiLanguage } from '../../shared/i18n/ui-language'
+import { applyProductBrandCopy } from '../../shared/app-lifecycle/identity/app-product-brand'
 
 let languageGeneration = 0
 
@@ -38,7 +39,9 @@ const orcaI18n = createOrcaI18n({
 })
 
 export const mainI18n: I18nInstance = orcaI18n.i18n
-export const translateMain = orcaI18n.translate
+/** Branded for AgentNexus builds; Orca builds pass through unchanged. */
+export const translateMain: typeof orcaI18n.translate = (key, fallback, options) =>
+  applyProductBrandCopy(orcaI18n.translate(key, fallback, options), key)
 export const setMainPluginLanguagePacks = orcaI18n.setPluginLanguagePacks
 
 export function getMainSystemLocale(): string {

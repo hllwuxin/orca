@@ -40,24 +40,34 @@ fn main() {
 
     let Some(resources_directory) = launcher.parent().and_then(Path::parent) else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate the desktop app next to \"{}\"",
             launcher.display()
         ))
     };
     let Some(app_directory) = resources_directory.parent() else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate the desktop app next to \"{}\"",
             resources_directory.display()
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
-    if !electron_path.is_file() {
-        fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
-            resources_directory.display()
-        ));
+    // Probe order keeps stock Orca installs on their exact previous behavior
+    // (no AgentNexus.exe there) while letting AgentNexus builds find their host.
+    const APP_EXECUTABLE_NAMES: [&str; 2] = ["AgentNexus.exe", "Orca.exe"];
+    let mut electron_path: Option<PathBuf> = None;
+    for name in APP_EXECUTABLE_NAMES {
+        let candidate = app_directory.join(name);
+        if candidate.is_file() {
+            electron_path = Some(candidate);
+            break;
+        }
     }
+    let Some(electron_path) = electron_path else {
+        fail(&format!(
+            "Unable to locate AgentNexus.exe or Orca.exe next to \"{}\"",
+            resources_directory.display()
+        ))
+    };
 
     let cli_path: PathBuf = resources_directory
         .join("app.asar.unpacked")

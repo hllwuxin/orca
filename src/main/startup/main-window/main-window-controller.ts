@@ -1,4 +1,5 @@
 import { app, type BrowserWindow } from 'electron'
+import { isAgentNexusProductBuild } from '../../../shared/app-lifecycle/identity/app-product-identity'
 import { createMainWindow, loadMainWindow } from '../../window/createMainWindow'
 import {
   recordCrashBreadcrumb,
@@ -195,8 +196,11 @@ export async function openMainWindow(options: MainWindowOpenOptions = {}): Promi
     logStartupMilestone('did-finish-load')
     // index.html carries the stock title, which overwrites the construction title on load.
     // Re-assert a custom product identity so the OS chrome matches the process identity.
+    // Stock Orca keeps its load behavior (title settles to document.title).
     const identityName = state.devInstanceIdentity?.name
-    if (state.devInstanceIdentity?.usesCustomProductBase && identityName && !window.isDestroyed()) {
+    const customProduct =
+      state.devInstanceIdentity?.usesCustomProductBase === true || isAgentNexusProductBuild()
+    if (customProduct && identityName && !window.isDestroyed()) {
       window.setTitle(identityName)
     }
     // Reload removes the listener; hold pushes until the fresh renderer pulls to prove readiness.

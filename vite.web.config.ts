@@ -28,7 +28,10 @@ export default defineConfig({
     createViteCacheRetentionPlugin()
   ],
   define: {
-    ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit())
+    ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
+    // Same build-time product switch as electron.vite.config.ts; unset means Orca.
+    ORCA_PRODUCT_IDENTITY:
+      process.env.ORCA_PRODUCT_IDENTITY === 'agentnexus' ? '"agentnexus"' : '"orca"'
   },
   resolve: {
     alias: {
