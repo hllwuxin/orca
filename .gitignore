@@ -114,6 +114,10 @@ docs/**
 !docs/DEVELOPMENT_STATUS.md
 !docs/DECISIONS.md
 !docs/HANDOFF.md
+!docs/P1B-APP-IDENTITY.md
+!docs/P1B-DATA-ISOLATION.md
+!docs/P1B-WINDOWS-TEST.md
+!docs/P1B-UPSTREAM-IMPACT.md
 
 .stably/*
 !.stably/docs/
