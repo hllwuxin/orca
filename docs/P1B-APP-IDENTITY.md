@@ -53,6 +53,41 @@ hook 端点命名空间同步独立。
 
 ## 四、测试
 
-新增 `dev-instance-identity.test.ts`（5 项，见 `docs/P1B-TEST-RESULT.md`）：
-打包恒为 Orca、无覆盖时 stock dev 不变、同 checkout 定制 id 与官方 id 互异、
-跨 checkout 哈希区分、win32 解析规则（含非 win32 不调用）。
+新增 `dev-instance-identity.test.ts`（5 项）：打包恒为 Orca、无覆盖时 stock dev
+不变、同 checkout 定制 id 与官方 id 互异、跨 checkout 哈希区分、win32 解析规则
+（含非 win32 不调用）。P1-B 验收另发现窗口标题问题，见 §五（已修）。
+
+## 五、验收发现的问题与修复（用户 14:36 实测）
+
+- 现象：进程身份正确（`--app-user-model-id=com.agentnexus.app.dev.1556113c32`，
+  Crashpad `_productName=AgentNexus Dev`），但窗口/任务栏仍显示 Orca。
+- 根因：`BrowserWindow` 构造标题取身份名（`main-window-controller.ts:156`），但
+  `index.html <title>Orca</title>` 在页面加载后覆盖了它（Electron 以 document.title
+  同步窗口标题）；任务栏按钮文本即窗口标题，故显示 Orca。
+- 关系：`app.name`（菜单/钥匙串）≠ `BrowserWindow` 标题（任务栏按钮文本）
+  ≠ AppUserModelId（任务栏分组/通知身份）≠ exe 文件元数据（打包时才有正式身份）。
+  本轮只修窗口标题；exe 元数据随正式打包轮次处理。
+- 修复：`onFirstWindowLoad` 内对 `usesCustomProductBase` 重 `setTitle(identity.name)`；
+  渲染器主窗口无 `document.title` 写入（仅 popout 有），SPA 无导航覆盖；
+  reload 会重走 `did-finish-load` 从而重断言。
+
+## 六、四层身份验收结论（P1-B 验收实测）
+
+- 代码身份隔离：**PASS**。env 门控产物 `AgentNexus Dev` /
+  `com.agentnexus.app.dev.<hash>`，用户实测进程命令行与 Crashpad 均已呈现。
+- 运行时身份隔离：**PASS**。userData 根不同 → 单实例锁/pipe/runtime 状态全部分离；
+  三 profile 并存时各 daemon pipe 哈希互异。
+- 任务栏显示名称：**PARTIAL**。AppUserModelId 与分组逻辑已就绪（单元测试覆盖），
+  但后台启动无窗口句柄可供程序化核验；窗口标题修复后需用户前台确认。
+- 正式 EXE 身份：**FAIL（本轮范围外）**。未打包，无独立 `appId`/签名/安装程序；
+  现阶段与已安装 Orca 共存只能靠 dev profile 隔离 + 不同时前台运行（见并行测试步骤）。
+
+## 七、Daemon 残留核查结论（只读，证据 `.p1b-orphan-evidence.log`）
+
+- `.local-data` daemon PID 22228：其父 15124 与登记主进程 5352 均已退出，
+  属"窗口关闭后 daemon 按设计滞留"（温重连/CLI 复用），非泄漏；持有本 profile
+  pipe 与 pid-record，不影响其他 profile。
+- `.p1a-accept-data` daemon PID 32132：父 34316 已退出，同上；用户关闭测试窗口后滞留。
+- P1-B 自测残留 28776：已确认为本轮测试产物并清理（归零复核通过），用户进程未动。
+- 判定规则：归属 = 命令行 userData + 父子链 + 启动时间，不用进程名；
+  退出清理只杀自有 PID（P0/P1-B 验证脚本均已遵守）。

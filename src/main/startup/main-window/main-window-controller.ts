@@ -193,6 +193,12 @@ export async function openMainWindow(options: MainWindowOpenOptions = {}): Promi
     clearExpectedRendererReload(rendererWebContentsId)
     recordCrashBreadcrumb('main_window_loaded')
     logStartupMilestone('did-finish-load')
+    // index.html carries the stock title, which overwrites the construction title on load.
+    // Re-assert a custom product identity so the OS chrome matches the process identity.
+    const identityName = state.devInstanceIdentity?.name
+    if (state.devInstanceIdentity?.usesCustomProductBase && identityName && !window.isDestroyed()) {
+      window.setTitle(identityName)
+    }
     // Reload removes the listener; hold pushes until the fresh renderer pulls to prove readiness.
     state.osDocumentOpenListenerReady = false
     const currentStore = state.store
