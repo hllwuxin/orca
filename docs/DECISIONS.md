@@ -1,5 +1,11 @@
 # DECISIONS — AgentNexus 决策记录
 
+## P1-B 合并记录
+
+- M-P1B-01：人工验收（窗口名 + 双开并行 PASS）后，以 `--no-ff` 普通合并
+  `feature/p1b-app-isolation` → `agentnexus`（合并提交 `fa6d48e05cd`），
+  原始提交 `0a28544c188`、`234f42b4a36` 完整保留；`main` 未动。
+
 ## P1-B（本轮，`feature/p1b-app-isolation`）
 
 - D-P1B-01：身份走 env 门控覆盖，不做全局字符串替换；内部协议名/`orca` CLI/DB 字段/资源路径

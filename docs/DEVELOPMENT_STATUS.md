@@ -23,10 +23,11 @@
 - 报告：`docs/P1A-PERMISSION-AUDIT.md`、`docs/P1A-TEST-RESULT.md`。
 - 不做：品牌修改、Runtime 重构、EXE 打包、上游合并。
 
-## P1-B（`feature/p1b-app-isolation`，待验收未合入 `agentnexus`）
+## P1-B（已合并至 `agentnexus`，合并提交 `fa6d48e05cd`）
 
 - 身份：env 门控产品基座（`ORCA_DEV_APP_NAME` / `ORCA_DEV_APP_USER_MODEL_ID_BASE`），
-  未设时与官方 Orca 行为一致；win32 调用点收拢 1 行；新增身份测试 5 项。
+  未设时与官方 Orca 行为一致；win32 调用点收拢 1 行；新增身份测试 5 项；
+  验收追加窗口标题重断言（`main-window-controller.ts`）。
 - 数据：userData 根隔离（显式 `--user-data-dir`），daemon pipe/runtime 状态随根独立；
   新 profile 实测 35s+ 存活、`%APPDATA%\orca` 零写入、干净退出。
 - 工作区：原生 `workspaceDir` 复用，零代码改动；`worktree-logic` 10/10。
