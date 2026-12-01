@@ -1,6 +1,7 @@
 import { ipcMain, Menu, Notification, type BrowserWindow } from 'electron'
 import { QUIT_RENDERER_ACK_TIMEOUT_MS } from '../../../shared/app-lifecycle/shutdown/quit-teardown-deadline'
 import { translateMain } from '../../i18n/main-i18n'
+import { productDisplayName } from '../../../shared/app-lifecycle/identity/app-product-brand'
 import type { NativeSettingsProjection } from '../../core-desktop/native-settings-projection'
 import { resolveWindowCloseAction } from './window-close-decision'
 import type { CreateMainWindowOptions } from './main-window-contracts'
@@ -117,7 +118,7 @@ export function installMainWindowCloseLifecycle(args: {
     if (nativeSettings.getUI().trayMinimizeNoticeShown !== true) {
       try {
         new Notification({
-          title: 'Orca',
+          title: productDisplayName(),
           body: translateMain(
             'tray.minimizeNotice.body',
             'Orca is still running in the system tray'

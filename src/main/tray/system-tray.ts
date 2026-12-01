@@ -2,6 +2,7 @@ import { Menu, Tray, nativeTheme, type NativeImage } from 'electron'
 import { deferAppKitSceneMutation } from '../window/desktop-integration/appkit-scene-mutation'
 import { createAppIconImage } from '../window/desktop-integration/app-icon'
 import { translateMain } from '../i18n/main-i18n'
+import { trayTooltip } from './tray-tooltip'
 import { quitAndStopAllSessionsMenuText } from '../menu/app-menu-quit-item'
 import { composeTrayAttentionIcon, tintTrayTemplateForAttention } from './tray-attention-icon'
 import { createMacMenuBarImage, stampMacDevBadge } from './mac-menu-bar-image'
@@ -56,13 +57,7 @@ let devIndicator: { label: string | null } | null = null
 
 let nativeThemeUpdatedListener: (() => void) | null = null
 
-// Per-worktree tooltips distinguish concurrent dev instances.
-function baseTooltip(): string {
-  if (!devIndicator) {
-    return 'Orca'
-  }
-  return devIndicator.label ? `Orca DEV (${devIndicator.label})` : 'Orca DEV'
-}
+const baseTooltip = (): string => trayTooltip(devIndicator)
 
 // Downscale the app image for Windows' 16px notification-area slot.
 const TRAY_ICON_SIZE = 16

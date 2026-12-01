@@ -8,8 +8,15 @@
   独立协议与更新通道列为后续事项。
 - D-P1D-03：随包 CLI 启动器缺 exe 名回退（硬编码找 `Orca.exe`），本轮不重建 Rust；
   应用内 CLI（pinned env）不受影响；文档化为已知缺口。
-- D-P1D-04：daemon-host 镜像根 `%LOCALAPPDATA%\Orca\daemon-host-profiles` 为共享根，
-  但按 userData 哈希分子目录且 pruning 限定自有树，无碰撞；产品级重命名列为后续。
+- D-P1D-06：日常使用版本优先采用 win-unpacked 解包版（实测约 5.4s），
+  后续可制作 Windows 安装器；Portable 单文件保留为备用分发方式，
+  本阶段不再优化 Portable 解压速度。
+- D-P1D-07：品牌修改只针对 AgentNexus 用户可见的产品自身文案；
+  保留 Orca 开源归属、许可证、第三方名称、现有协议与内部兼容标识；
+  优先复用现有 i18n 或产品身份配置，不新增复杂架构。
+- D-P1D-08：CLI 启动器只在自身所在应用目录相邻位置查找
+  `AgentNexus.exe` / `Orca.exe`（由 launcher 自身路径派生，不搜索 PATH、
+  不读 cwd、不跟随其他目录），不会误启动系统其他位置的程序。
 - D-P1D-05：AgentNexus 便携构建默认启用 `ORCA_REUSE_PREPARED_NATIVE_RUNTIME`
   （官方逃生通道）：构建脚本先跑 `ensure:electron-runtime` 校验/重建运行时，
   打包阶段复用即可；开发机常驻自身 daemon 时 `--force` unlink 必 EPERM，
