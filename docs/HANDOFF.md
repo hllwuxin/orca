@@ -1,6 +1,7 @@
-# HANDOFF — P1-A 交接
+# HANDOFF — P1-A 交接（已合并，P1-B 待立项）
 
-分支：`feature/p1a-agent-permissions`（已推送，未合入 `agentnexus`，等验收）。
+分支：`feature/p1a-agent-permissions`（`9c6d0a20be6`）已于 `d357e355eb6`
+合入 `agentnexus` 并推送；功能分支保留未删。
 改动：`src/shared/settings/default-global-settings.ts`（2 行种子 full-access→ask）
 
 - 新增 `src/shared/agent-launch/permissions/fresh-install-permission-defaults.test.ts`（8 项）

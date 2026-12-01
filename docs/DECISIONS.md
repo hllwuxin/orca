@@ -1,5 +1,13 @@
 # DECISIONS — AgentNexus 决策记录
 
+## P1-A 合并记录
+
+- M-P1A-01：旧 profile 人工验收通过后，以 `--no-ff` 普通合并
+
+- M-P1A-01：旧 profile 人工验收通过后，以 `--no-ff` 普通合并
+  `feature/p1a-agent-permissions` → `agentnexus`（合并提交 `d357e355eb6`），
+  原始提交 `9c6d0a20be6` 完整保留；`main` 未动。
+
 ## P0
 
 - D-P0-01：未提前开发功能；Orca 原生能力只复用（原生能力清单 14 项分级）。
