@@ -23,7 +23,7 @@
 - 报告：`docs/P1A-PERMISSION-AUDIT.md`、`docs/P1A-TEST-RESULT.md`。
 - 不做：品牌修改、Runtime 重构、EXE 打包、上游合并。
 
-## P1-C（`feature/p1c-runtime-stability`，调查完成待验收，未合入 `agentnexus`）
+## P1-C（已合并至 `agentnexus`，合并提交 `5c4ad4e1988`）
 
 - 结论：10 步生命周期 + 8 项历史异常全部已有防护或属按设计行为，**零 Runtime 代码改动**。
 - 受控验证：隔离 profile 三段式（Ready → 强杀 → stale_bootstrap → 重启 Ready+历史保留），

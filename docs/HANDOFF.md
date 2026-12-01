@@ -1,4 +1,7 @@
-# HANDOFF — P1-C 交接（`feature/p1c-runtime-stability`，待验收未合入 `agentnexus`）
+# HANDOFF — P1-C 交接（已合并，待下一阶段任务）
+
+`feature/p1c-runtime-stability`（`66f02dcc621`）已于 `5c4ad4e1988`
+合入 `agentnexus` 并推送；功能分支保留未删；人工验收（启动/关闭/重开）PASS。
 
 `feature/p1b-app-isolation`（`0a28544c188`、`234f42b4a36`）已于 `fa6d48e05cd`
 合入 `agentnexus` 并推送；功能分支保留未删；人工验收（窗口名/双开并行）PASS。
