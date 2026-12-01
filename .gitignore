@@ -109,6 +109,11 @@ docs/**
 !docs/agent-skill-sharing-implementation-checklist.md
 !docs/mobile-terminal-shortcut-bar.md
 !docs/UPSTREAM_SYNC.md
+!docs/P1A-PERMISSION-AUDIT.md
+!docs/P1A-TEST-RESULT.md
+!docs/DEVELOPMENT_STATUS.md
+!docs/DECISIONS.md
+!docs/HANDOFF.md
 
 .stably/*
 !.stably/docs/

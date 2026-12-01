@@ -172,8 +172,8 @@ export function buildDefaultSettings(args: {
     nativeChatInheritShellEnvironment: true,
     nativeChatShellEnvironmentVariables: [],
     nativeChatSessionOptions: {},
-    // New chats of agents on their own settings; others start in their agent permission.
-    nativeChatPermissionMode: 'full-access',
+    // Fresh installs ask for approval; explicit user choices can still widen it.
+    nativeChatPermissionMode: 'ask',
     openInApplications: [...DEFAULT_OPEN_IN_APPLICATIONS],
     rightSidebarOpenByDefault: true,
     showGitIgnoredFiles: true,
@@ -272,7 +272,8 @@ export function buildDefaultSettings(args: {
     agentLaunchChoices: {},
     agentDefaultEnv: {},
     agentYoloDefaultsMigrated: true,
-    agentPermissionDefault: 'full-access',
+    // Fresh installs ask for approval on every agent; users widen it explicitly per agent or globally.
+    agentPermissionDefault: 'ask',
     agentPermissionOverrides: {},
     agentStatusHooksEnabled: true,
     claudeSubagentNavigationEnabled: true,
